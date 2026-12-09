@@ -36,16 +36,31 @@ Breadboard Common GND Rail (──) ──► ESP32-CAM GND Pin
 
 ---
 
-## 3. Step-by-Step Breadboard Wiring
+## 3. Two-Step Setup: Flashing vs. Breadboard + Web Serial
 
-1. **Seat the ESP32-CAM** firmly onto the **ESP32-CAM-MB** programmer board (align the USB port and pins carefully; do not force).
-2. **Establish Common Ground:** Connect a jumper wire from a **GND** pin on the ESP32-CAM to the blue **`(-)` ground rail** on the breadboard.
-3. **Place the 4 White LEDs** on the breadboard in 4 separate rows (or route them with jumper wires to the 4 cardboard box compartments):
+Because the **ESP32-CAM-MB** has female headers that cover the ESP32-CAM's male pins when stacked together, use this two-step workflow:
+
+### Step A — Flash the Firmware (Stacked on ESP32-CAM-MB)
+1. **Seat the ESP32-CAM** directly into the **ESP32-CAM-MB** female headers (align the USB port and pins carefully).
+2. Connect the Micro-USB cable to your PC (`COM3`).
+3. Flash `firmware/medicine_reminder.ino` in Arduino IDE (`AI Thinker ESP32-CAM`, `115200` baud).
+4. **Close Arduino Serial Monitor** and unplug the USB cable.
+
+### Step B — Breadboard Wiring + Live COM3 Web Serial
+1. **Remove the ESP32-CAM** from the ESP32-CAM-MB and place the ESP32-CAM onto the **breadboard** (straddling the center gap so each side's pins have accessible breadboard rows).
+2. **Bridge USB Serial (`COM3`) & 5V Power** from the **ESP32-CAM-MB** female headers to the **ESP32-CAM** on the breadboard using **4 jumper wires**:
+   - `ESP32-CAM-MB 5V` → `ESP32-CAM 5V`
+   - `ESP32-CAM-MB GND` → `ESP32-CAM GND` → `Breadboard Common GND Rail (-)`
+   - `ESP32-CAM-MB U0T (TX)` → `ESP32-CAM U0R (RX)` *(or pin-to-pin matching the MB silkscreen: `U0T` to `U0T` / `U0R` to `U0R` — match the exact labels that align when stacked!)*
+   - `ESP32-CAM-MB U0R (RX)` → `ESP32-CAM U0T (TX)`
+   > **Pin-matching tip:** When stacked, each ESP32-CAM pin goes straight into the MB socket directly below it. Simply wire `5V ↔ 5V`, `GND ↔ GND`, `U0R ↔ U0R`, and `U0T ↔ U0T` using the exact matching socket positions from the MB!
+3. **Wire the 4 White LEDs** on the breadboard:
    - **LED 1 (Morning):** `GPIO 13` → `2200 Ω Resistor` → `LED 1 (+)` → `LED 1 (-)` → `Common GND Rail`
    - **LED 2 (Afternoon):** `GPIO 14` → `2200 Ω Resistor` → `LED 2 (+)` → `LED 2 (-)` → `Common GND Rail`
    - **LED 3 (Evening):** `GPIO 15` → `2200 Ω Resistor` → `LED 3 (+)` → `LED 3 (-)` → `Common GND Rail`
    - **LED 4 (Night):** `GPIO 2` → `2200 Ω Resistor` → `LED 4 (+)` → `LED 4 (-)` → `Common GND Rail`
 4. **Verify before powering:** Double-check that **no wire connects 5V or 3.3V directly to any LED or GPIO**, and that every LED has its own 2200 Ω resistor.
+5. Plug the USB cable back into the ESP32-CAM-MB and click **Connect ESP32** in Chrome/Edge to select `COM3`.
 
 ---
 
