@@ -43,7 +43,7 @@ Because the **ESP32-CAM-MB** has female headers that cover the ESP32-CAM's male 
 ### Step A — Flash the Firmware (Stacked on ESP32-CAM-MB)
 1. **Seat the ESP32-CAM** directly into the **ESP32-CAM-MB** female headers (align the USB port and pins carefully).
 2. Connect the Micro-USB cable to your PC (`COM3`).
-3. Flash `firmware/medicine_reminder.ino` in Arduino IDE (`AI Thinker ESP32-CAM`, `115200` baud).
+3. Flash `firmware/medicine_reminder/medicine_reminder.ino` in Arduino IDE (`AI Thinker ESP32-CAM`, `115200` baud).
 4. **Close Arduino Serial Monitor** and unplug the USB cable.
 
 ### Step B — Breadboard Wiring + Live COM3 Web Serial

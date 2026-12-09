@@ -48,7 +48,7 @@ See [docs/pin-mapping.md](docs/pin-mapping.md) and [docs/hardware-guide.md](docs
 ## Installation & Setup
 
 ### 1. Flash the ESP32-CAM Firmware
-1. Open `firmware/medicine_reminder.ino` in **Arduino IDE**.
+1. Open `firmware/medicine_reminder/medicine_reminder.ino` in **Arduino IDE**.
 2. Install **esp32 by Espressif Systems** in *Boards Manager*.
 3. Select **Tools → Board → ESP32 Arduino → AI Thinker ESP32-CAM**.
 4. Select your port (e.g., `COM3`) and set **Upload Speed: 115200**.
@@ -102,13 +102,14 @@ smart-medicine-reminder/
 │   ├── dashboard.js
 │   └── storage.js
 ├── firmware/
-│   ├── medicine_reminder.ino
-│   ├── config.h
-│   ├── led_control.h
-│   ├── wifi_manager.h
-│   ├── time_manager.h
-│   ├── serial_manager.h
-│   └── schedule_manager.h
+│   └── medicine_reminder/
+│       ├── medicine_reminder.ino
+│       ├── config.h
+│       ├── led_control.h
+│       ├── wifi_manager.h
+│       ├── time_manager.h
+│       ├── serial_manager.h
+│       └── schedule_manager.h
 ├── docs/
 │   ├── wiring-diagram.svg
 │   ├── wiring-diagram.png
