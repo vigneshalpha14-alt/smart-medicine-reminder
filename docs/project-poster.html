@@ -2,109 +2,125 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Poster — IoT-Based Smart Medicine Reminder and Storage System</title>
+  <title>HD Poster — IoT-Based Smart Medicine Reminder and Storage System</title>
   <style>
     @page {
       size: A3 landscape;
-      margin: 8mm;
+      margin: 6mm;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: "Segoe UI", Arial, sans-serif;
       background: #e2e8f0;
       color: #0f172a;
-      line-height: 1.4;
+      line-height: 1.38;
     }
     .poster {
-      width: 1560px;
+      width: 1920px;
       margin: 0 auto;
       background: #ffffff;
       border-radius: 14px;
       overflow: hidden;
-      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
       border: 1px solid #cbd5e1;
     }
     .poster-header {
       background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
       color: #ffffff;
-      padding: 26px 36px;
+      padding: 22px 32px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 24px;
     }
-    .poster-header h1 {
-      font-size: 28px;
-      font-weight: 800;
-      letter-spacing: -0.3px;
-      margin-bottom: 6px;
-    }
-    .poster-header p {
-      font-size: 14px;
-      color: #dbeafe;
-    }
-    .header-badges {
+    .header-left {
       display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 6px;
+      align-items: center;
+      gap: 20px;
+    }
+    .logo-box {
+      background: #ffffff;
+      padding: 8px 14px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
       flex-shrink: 0;
     }
-    .pill {
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
+    .logo-box img {
+      height: 74px;
+      width: auto;
+      display: block;
+    }
+    .poster-header h1 {
+      font-size: 27px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      margin-bottom: 4px;
+    }
+    .poster-header .subtitle {
+      font-size: 13.5px;
+      color: #dbeafe;
+    }
+    .student-box {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 10px;
+      padding: 10px 18px;
+      text-align: right;
+      flex-shrink: 0;
+      font-size: 12.5px;
+      line-height: 1.55;
+    }
+    .student-box strong {
+      color: #ffffff;
+      font-weight: 700;
     }
     .poster-grid {
       display: grid;
-      grid-template-columns: 1fr 1.2fr 1.05fr;
-      gap: 20px;
-      padding: 22px 28px;
+      grid-template-columns: 1fr 1.15fr 1.05fr;
+      gap: 16px;
+      padding: 18px 24px;
       background: #f8fafc;
     }
     .col {
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 13px;
     }
     .card {
       background: #ffffff;
       border: 1px solid #cbd5e1;
       border-radius: 10px;
-      padding: 16px 18px;
+      padding: 13px 15px;
       box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
     }
     .card-title {
-      font-size: 15px;
+      font-size: 13.5px;
       font-weight: 700;
       color: #1d4ed8;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.45px;
       border-bottom: 2px solid #eff6ff;
-      padding-bottom: 6px;
-      margin-bottom: 10px;
+      padding-bottom: 5px;
+      margin-bottom: 8px;
     }
     .card p, .card li {
-      font-size: 12.5px;
+      font-size: 11.8px;
       color: #334155;
     }
-    ul {
-      padding-left: 18px;
+    ul, ol {
+      padding-left: 17px;
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 4px;
     }
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 11.5px;
+      font-size: 11px;
+      margin-top: 6px;
     }
     th, td {
       border: 1px solid #cbd5e1;
-      padding: 5px 8px;
+      padding: 4px 7px;
       text-align: left;
     }
     th {
@@ -117,13 +133,13 @@
       padding: 1px 4px;
       border-radius: 4px;
       font-family: Consolas, monospace;
-      font-size: 11px;
+      font-size: 10.5px;
       color: #0f172a;
     }
     .img-box {
       border: 1px solid #e2e8f0;
       border-radius: 8px;
-      padding: 6px;
+      padding: 5px;
       background: #f8fafc;
       text-align: center;
     }
@@ -134,47 +150,50 @@
       display: block;
     }
     .img-cap {
-      font-size: 11px;
+      font-size: 10.5px;
       color: #64748b;
-      margin-top: 5px;
+      margin-top: 4px;
     }
     .two-imgs {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      gap: 8px;
     }
-    .highlight-grid {
+    .stack-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      gap: 7px;
     }
     .mini-stat {
       background: #eff6ff;
       border: 1px solid #bfdbfe;
-      border-radius: 8px;
-      padding: 8px 10px;
+      border-radius: 7px;
+      padding: 6px 9px;
     }
     .mini-stat strong {
       display: block;
-      font-size: 13px;
+      font-size: 11.5px;
       color: #1e3a8a;
     }
     .mini-stat span {
-      font-size: 11px;
+      font-size: 10.5px;
       color: #475569;
+    }
+    .result-box {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-left: 4px solid #10b981;
+      padding: 9px 12px;
+      border-radius: 6px;
     }
     .poster-footer {
       background: #0f172a;
       color: #e2e8f0;
-      padding: 12px 28px;
+      padding: 10px 26px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 12px;
-    }
-    .poster-footer a {
-      color: #93c5fd;
-      text-decoration: none;
+      font-size: 11.5px;
     }
   </style>
 </head>
@@ -182,163 +201,157 @@
   <div class="poster">
     <!-- HEADER -->
     <header class="poster-header">
-      <div style="display:flex;align-items:center;gap:20px;">
-        <div style="background:#ffffff;padding:8px 14px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.15);flex-shrink:0;">
-          <img src="rit-logo.png" alt="Rajalakshmi Institute of Technology Logo" style="height:68px;width:auto;display:block;" />
+      <div class="header-left">
+        <div class="logo-box">
+          <img src="rit-logo.png" alt="Rajalakshmi Institute of Technology Logo" />
         </div>
         <div>
           <h1>IoT-Based Smart Medicine Reminder &amp; Storage System Using ESP32-CAM</h1>
-          <p>Serverless Web Serial Dashboard (GitHub Pages HTTPS) &bull; Wi-Fi NTP Clock Sync &bull; Non-Volatile NVS Scheduling</p>
+          <div class="subtitle">Serverless Web Serial Dashboard (GitHub Pages HTTPS) &bull; Wi-Fi NTP Synchronization &bull; Non-Volatile NVS Scheduling</div>
         </div>
       </div>
-      <div class="header-badges">
-        <span class="pill">College Mini-Project</span>
-        <span class="pill">ESP32-CAM (Microcontroller Mode) &bull; COM3 @ 115200</span>
+      <div class="student-box">
+        <div><strong>NAME:</strong> VIGNESH S</div>
+        <div><strong>REG NO:</strong> 2117250020508</div>
+        <div><strong>DEPT:</strong> CSE &nbsp;|&nbsp; <strong>SECTION:</strong> I</div>
       </div>
     </header>
 
-    <!-- 3-COLUMN BODY -->
+    <!-- 3-COLUMN HD POSTER GRID -->
     <div class="poster-grid">
       <!-- COLUMN 1 -->
       <div class="col">
         <section class="card">
-          <div class="card-title">1. Problem &amp; Aim</div>
-          <p style="margin-bottom:8px;">
-            Missed or delayed medication doses are a major health risk for patients and elderly individuals. Many IoT solutions rely on expensive cloud servers or external RTC modules.
-          </p>
+          <div class="card-title">1. Aim</div>
           <p>
-            <strong>Aim:</strong> Build a low-cost 4-compartment medicine box using an <strong>ESP32-CAM</strong> (camera disabled), Wi-Fi NTP time sync, blinking LEDs + buzzer alerts, and a direct browser <strong>Web Serial API</strong> dashboard.
+            To design and develop an <strong>IoT-Based Smart Medicine Reminder and Storage System</strong> using an <strong>ESP32-CAM</strong> (microcontroller mode only, camera disabled) with 4 compartment LEDs, a synchronized buzzer, Wi-Fi NTP time sync, and a static <strong>Web Serial API</strong> dashboard on GitHub Pages.
           </p>
         </section>
 
         <section class="card">
-          <div class="card-title">2. Hardware &amp; Pin Mapping</div>
-          <ul>
-            <li><strong>Controller:</strong> AI-Thinker ESP32-CAM + ESP32-CAM-MB</li>
-            <li><strong>Indicators:</strong> 4&times; White LEDs + 4&times; 2200 &Omega; Resistors</li>
-            <li><strong>Audio Alert:</strong> Active Buzzer on <code>GPIO 4</code></li>
-            <li><strong>Enclosure:</strong> 4-Slot Cardboard Medicine Storage Box</li>
-          </ul>
-          <table style="margin-top:10px;">
-            <thead>
-              <tr><th>Slot</th><th>Time of Day</th><th>Pin</th><th>Wiring</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Slot 1</td><td>LED 1 (Morning)</td><td><code>GPIO 13</code></td><td>2200 &Omega; &rarr; LED &rarr; GND</td></tr>
-              <tr><td>Slot 2</td><td>LED 2 (Afternoon)</td><td><code>GPIO 14</code></td><td>2200 &Omega; &rarr; LED &rarr; GND</td></tr>
-              <tr><td>Slot 3</td><td>LED 3 (Evening)</td><td><code>GPIO 15</code></td><td>2200 &Omega; &rarr; LED &rarr; GND</td></tr>
-              <tr><td>Slot 4</td><td>LED 4 (Night)</td><td><code>GPIO 2</code></td><td>2200 &Omega; &rarr; LED &rarr; GND</td></tr>
-              <tr><td>Alert</td><td>Buzzer</td><td><code>GPIO 4</code></td><td>Buzzer (+) &rarr; GND</td></tr>
-            </tbody>
-          </table>
+          <div class="card-title">2. Abstract</div>
+          <p>
+            Missed medication doses are a critical healthcare risk. Traditional smart pillboxes depend on paid cloud servers or external RTCs. This project uses an <strong>AI-Thinker ESP32-CAM</strong> + <strong>ESP32-CAM-MB</strong> to drive 4 compartment LEDs and an active buzzer inside a storage box. Time is synced via <strong>Wi-Fi NTP</strong>, schedules persist in <strong>ESP32 NVS flash</strong>, and a GitHub Pages HTTPS dashboard communicates directly over <strong>Web Serial (COM3 @ 115200 baud)</strong> using newline-delimited JSON.
+          </p>
         </section>
 
         <section class="card">
-          <div class="card-title">3. Key Engineering Features</div>
-          <div class="highlight-grid">
-            <div class="mini-stat">
-              <strong>Zero Backend</strong>
-              <span>Hosted statically on GitHub Pages (HTTPS)</span>
-            </div>
-            <div class="mini-stat">
-              <strong>Real Web Serial</strong>
-              <span>Direct COM3 JSON link at 115200 baud</span>
-            </div>
-            <div class="mini-stat">
-              <strong>NVS + NTP Sync</strong>
-              <span>Schedules survive reboot; no DS3231 needed</span>
-            </div>
-            <div class="mini-stat">
-              <strong>500 ms Alert</strong>
-              <span>Non-blocking LED blink + buzzer pulse</span>
-            </div>
+          <div class="card-title">3. Workflow</div>
+          <ol>
+            <li><strong>Boot:</strong> ESP32-CAM initializes LEDs, buzzer, and loads NVS schedules/Wi-Fi.</li>
+            <li><strong>Connect:</strong> Browser selects <code>COM3</code> via <code>navigator.serial.requestPort()</code>.</li>
+            <li><strong>NTP Sync:</strong> Wi-Fi credentials saved to NVS; ESP32 syncs <code>pool.ntp.org</code>.</li>
+            <li><strong>Schedule:</strong> 4 daily slots (Morning–Night) synced to NVS via JSON.</li>
+            <li><strong>Alert:</strong> On <code>HH:MM</code> match, LED blinks (500 ms) + buzzer pulses.</li>
+            <li><strong>Log:</strong> User clicks <em>Acknowledge</em> or <em>Confirm Intake</em> in History.</li>
+          </ol>
+        </section>
+
+        <section class="card">
+          <div class="card-title">4. Technology Stack</div>
+          <div class="stack-grid">
+            <div class="mini-stat"><strong>Hardware</strong><span>ESP32-CAM, MB Programmer, 4 LEDs, Buzzer</span></div>
+            <div class="mini-stat"><strong>Firmware</strong><span>Arduino C++, Wi-Fi, NTP, Preferences</span></div>
+            <div class="mini-stat"><strong>Protocol</strong><span>Web Serial API (115200 baud JSON)</span></div>
+            <div class="mini-stat"><strong>Frontend &amp; CI</strong><span>HTML5, CSS3, JS, GitHub Pages</span></div>
           </div>
+        </section>
+
+        <section class="card" style="flex:1;">
+          <div class="card-title">5. Key Features</div>
+          <ul>
+            <li><strong>Zero Backend:</strong> Static HTTPS site on GitHub Pages; no Node.js server.</li>
+            <li><strong>Real COM3 Link:</strong> Live connect/disconnect detection &amp; serial log.</li>
+            <li><strong>No RTC Required:</strong> Automatic Wi-Fi NTP sync &amp; auto-reconnect.</li>
+            <li><strong>Reboot-Safe:</strong> NVS flash + <code>localStorage</code> persistence.</li>
+            <li><strong>Duplicate Guard:</strong> <code>YYYY-MM-DD_HH:MM</code> key prevents double alerts.</li>
+          </ul>
         </section>
       </div>
 
       <!-- COLUMN 2 -->
       <div class="col">
         <section class="card">
-          <div class="card-title">4. System Architecture &amp; Data Flow</div>
-          <div class="img-box">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 175" width="100%" font-family="Segoe UI, Arial, sans-serif">
-              <rect x="6" y="10" width="130" height="150" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-              <text x="71" y="32" font-size="11" font-weight="700" text-anchor="middle" fill="#1e3a8a">ESP32-CAM</text>
-              <text x="71" y="56" font-size="9.5" text-anchor="middle" fill="#334155">4 LEDs + Buzzer</text>
-              <text x="71" y="76" font-size="9.5" text-anchor="middle" fill="#334155">Wi-Fi NTP Sync</text>
-              <text x="71" y="96" font-size="9.5" text-anchor="middle" fill="#334155">NVS Preferences</text>
-              <text x="71" y="116" font-size="9.5" text-anchor="middle" fill="#334155">millis() Scheduler</text>
-              <text x="71" y="138" font-size="9" text-anchor="middle" fill="#dc2626">Camera Disabled</text>
-
-              <line x1="136" y1="85" x2="156" y2="85" stroke="#2563eb" stroke-width="2"/>
-              <polygon points="156,81 164,85 156,89" fill="#2563eb"/>
-
-              <rect x="164" y="10" width="130" height="150" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
-              <text x="229" y="32" font-size="11" font-weight="700" text-anchor="middle" fill="#065f46">Web Serial</text>
-              <text x="229" y="60" font-size="9.5" text-anchor="middle" fill="#334155">ESP32-CAM-MB</text>
-              <text x="229" y="82" font-size="9.5" text-anchor="middle" fill="#334155">COM3 @ 115200</text>
-              <text x="229" y="104" font-size="9.5" text-anchor="middle" fill="#334155">Newline JSON</text>
-              <text x="229" y="126" font-size="9.5" text-anchor="middle" fill="#334155">Chrome / Edge</text>
-
-              <line x1="294" y1="85" x2="314" y2="85" stroke="#10b981" stroke-width="2"/>
-              <polygon points="314,81 322,85 314,89" fill="#10b981"/>
-
-              <rect x="322" y="10" width="130" height="150" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
-              <text x="387" y="32" font-size="11" font-weight="700" text-anchor="middle" fill="#92400e">App &amp; Storage</text>
-              <text x="387" y="60" font-size="9.5" text-anchor="middle" fill="#334155">Medicine CRUD</text>
-              <text x="387" y="82" font-size="9.5" text-anchor="middle" fill="#334155">4-Slot Scheduler</text>
-              <text x="387" y="104" font-size="9.5" text-anchor="middle" fill="#334155">Intake History</text>
-              <text x="387" y="126" font-size="9.5" text-anchor="middle" fill="#334155">localStorage</text>
-
-              <line x1="452" y1="85" x2="472" y2="85" stroke="#f59e0b" stroke-width="2"/>
-              <polygon points="472,81 480,85 472,89" fill="#f59e0b"/>
-
-              <rect x="480" y="10" width="114" height="150" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
-              <text x="537" y="32" font-size="11" font-weight="700" text-anchor="middle" fill="#0f172a">Dashboard UI</text>
-              <text x="537" y="60" font-size="9.5" text-anchor="middle" fill="#334155">GitHub Pages</text>
-              <text x="537" y="82" font-size="9.5" text-anchor="middle" fill="#334155">HTTPS Secure</text>
-              <text x="537" y="104" font-size="9.5" text-anchor="middle" fill="#334155">Live Alert Bar</text>
-              <text x="537" y="126" font-size="9.5" text-anchor="middle" fill="#334155">LED &amp; Buzzer Test</text>
-            </svg>
-          </div>
-        </section>
-
-        <section class="card" style="flex:1;">
-          <div class="card-title">5. Hardware Circuit Diagram</div>
-          <div class="img-box">
+          <div class="card-title">6. Hardware Setup &amp; Real-Time Monitoring</div>
+          <div class="img-box" style="margin-bottom:8px;">
             <img src="wiring-diagram.png" alt="Hardware Wiring Diagram" />
             <div class="img-cap">4-Wire Serial Bridge (5V, GND, U0T, U0R) + 4 White LEDs (2200 &Omega;) + GPIO 4 Buzzer</div>
           </div>
+          <table>
+            <thead>
+              <tr><th>Slot / Alert</th><th>Pin</th><th>Component</th><th>Real-Time Monitoring</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Slot 1 (Morning)</td><td><code>GPIO 13</code></td><td>2200 &Omega; + LED 1</td><td>10s JSON status heartbeat</td></tr>
+              <tr><td>Slot 2 (Afternoon)</td><td><code>GPIO 14</code></td><td>2200 &Omega; + LED 2</td><td>Instant TX/RX LED feedback</td></tr>
+              <tr><td>Slot 3 (Evening)</td><td><code>GPIO 15</code></td><td>2200 &Omega; + LED 3</td><td>500 ms non-blocking blink</td></tr>
+              <tr><td>Slot 4 (Night)</td><td><code>GPIO 2</code></td><td>2200 &Omega; + LED 4</td><td>Boot-safe active-HIGH</td></tr>
+              <tr><td>Buzzer Alert</td><td><code>GPIO 4</code></td><td>Active Buzzer (+)</td><td>Synced 500 ms pulse</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="card">
+          <div class="card-title">7. Database Overview (NVS Flash + LocalStorage)</div>
+          <table>
+            <thead>
+              <tr><th>Store / Namespace</th><th>Keys / Fields</th><th>Purpose</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>NVS: med_sched</code></td><td><code>s0..s3</code> (<code>en</code>, <code>med</code>, <code>tm</code>)</td><td>Persists 4 schedules across ESP32 reboots</td></tr>
+              <tr><td><code>NVS: med_wifi</code></td><td><code>ssid</code>, <code>pass</code></td><td>Secure on-device 2.4 GHz Wi-Fi storage</td></tr>
+              <tr><td><code>NVS: med_time</code></td><td><code>tzOffset</code></td><td>Timezone offset (19800s for IST)</td></tr>
+              <tr><td><code>smr_medicines_v1</code></td><td><code>id, name, dosage, timing</code></td><td>Browser medicine catalog</td></tr>
+              <tr><td><code>smr_history_v1</code></td><td><code>slot, time, status</code></td><td>Triggered / Acknowledged / Confirmed log</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="card" style="flex:1;">
+          <div class="card-title">8. Predictive Analysis &amp; Adherence Insights</div>
+          <ul>
+            <li><strong>Time-to-Dose Countdown:</strong> Continuously computes exact remaining hours/minutes (<code>Xh Ym</code>) to the next enabled slot across midnight wraparound.</li>
+            <li><strong>Adherence Classification:</strong> Separates <em>Alert Silenced (Acknowledged)</em> from <em>Confirmed Intake (Taken)</em> to measure true compliance.</li>
+            <li><strong>Future ML Extension:</strong> Structured <code>smr_history_v1</code> logs enable trend analysis to predict missed-dose risk and suggest optimal reminder times.</li>
+          </ul>
         </section>
       </div>
 
       <!-- COLUMN 3 -->
       <div class="col">
         <section class="card">
-          <div class="card-title">6. Live Web Serial Dashboard</div>
-          <div class="img-box" style="margin-bottom:10px;">
+          <div class="card-title">9. Project Overview &amp; Dashboard</div>
+          <div class="img-box" style="margin-bottom:8px;">
             <img src="dashboard-preview.png" alt="Home Dashboard" />
-            <div class="img-cap">Home Dashboard — Status, Clock &amp; 4 Compartments</div>
+            <div class="img-cap">Home Dashboard — Real-Time Connection, Clock, Next Dose &amp; 4 Compartments</div>
           </div>
           <div class="two-imgs">
             <div class="img-box">
               <img src="dashboard-schedules.png" alt="Reminder Slots" />
-              <div class="img-cap">4 Reminder Slots</div>
+              <div class="img-cap">4-Slot Scheduler</div>
             </div>
             <div class="img-box">
               <img src="dashboard-device.png" alt="Device Control" />
-              <div class="img-cap">LED &amp; Serial Log</div>
+              <div class="img-cap">LED Control &amp; Serial Log</div>
             </div>
           </div>
         </section>
 
+        <section class="card">
+          <div class="card-title">10. Result</div>
+          <div class="result-box">
+            <p>
+              The <strong>IoT-Based Smart Medicine Reminder &amp; Storage System</strong> was compiled (<code>995,331</code> bytes) and flashed onto the AI-Thinker ESP32-CAM via <code>COM3</code>. Hardware tests verified independent control of LEDs 1–4, <code>500 ms</code> blinking with <code>GPIO 4</code> buzzer alerts, NVS reboot persistence, and live HTTPS deployment.
+            </p>
+          </div>
+        </section>
+
         <section class="card" style="flex:1;">
-          <div class="card-title">7. Working &amp; Verified Results</div>
+          <div class="card-title">11. Live Dashboard &amp; Analysis</div>
           <ul>
-            <li><strong>Flashed &amp; Verified:</strong> Arduino C++ firmware compiled and uploaded cleanly to AI-Thinker ESP32-CAM on <code>COM3</code>.</li>
-            <li><strong>Hardware Control:</strong> All 4 LEDs respond independently; active reminders blink at 500 ms with synchronized <code>GPIO 4</code> buzzer alerts.</li>
-            <li><strong>Intake Tracking:</strong> Separates <em>Acknowledged (Alert Silenced)</em> from <em>Confirmed Intake (Taken)</em> in Reminder History.</li>
-            <li><strong>Live Deployment:</strong> Hosted on GitHub Pages (HTTPS) with automated GitHub Actions CI/CD.</li>
+            <li><strong>Live HTTPS App:</strong> <code>https://vigneshalpha14-alt.github.io/smart-medicine-reminder/</code></li>
+            <li><strong>GitHub Repo:</strong> <code>https://github.com/vigneshalpha14-alt/smart-medicine-reminder</code></li>
+            <li><strong>Performance Analysis:</strong> Static GitHub Pages hosting removes server latency; Web Serial achieves sub-second TX/RX JSON control; non-blocking <code>millis()</code> firmware keeps Wi-Fi, NTP, and LEDs responsive concurrently.</li>
           </ul>
         </section>
       </div>
@@ -346,7 +359,7 @@
 
     <!-- FOOTER -->
     <footer class="poster-footer">
-      <span><strong>Tech Stack:</strong> ESP32-CAM &bull; Arduino C++ &bull; Wi-Fi NTP &bull; Web Serial API &bull; HTML5 / CSS3 / JS &bull; GitHub Pages</span>
+      <span><strong>Rajalakshmi Institute of Technology (CSE - Section I)</strong> &bull; VIGNESH S (2117250020508)</span>
       <span><strong>Live Site:</strong> https://vigneshalpha14-alt.github.io/smart-medicine-reminder/</span>
     </footer>
   </div>
