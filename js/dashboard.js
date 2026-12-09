@@ -118,6 +118,7 @@ window.DashboardUI = (() => {
         <div class="led-actions">
           <button class="btn btn-sm btn-primary" data-led="${ledNum}" data-state="true" type="button" ${isConnected ? "" : "disabled"}>Turn ON</button>
           <button class="btn btn-sm btn-secondary" data-led="${ledNum}" data-state="false" type="button" ${isConnected ? "" : "disabled"}>Turn OFF</button>
+          <button class="btn btn-sm btn-success" data-test-reminder="${ledNum}" type="button" ${isConnected ? "" : "disabled"}>Test Alert</button>
         </div>
       </div>`;
     }).join("");
@@ -217,6 +218,12 @@ window.DashboardUI = (() => {
     renderLedControls(false);
 
     document.getElementById("ledControlGrid").addEventListener("click", async (e) => {
+      const testBtn = e.target.closest("button[data-test-reminder]");
+      if (testBtn) {
+        const slot = Number(testBtn.dataset.testReminder);
+        await SerialManager.sendCommand({ type: "testReminder", slot });
+        return;
+      }
       const btn = e.target.closest("button[data-led]");
       if (!btn) return;
       const led = Number(btn.dataset.led);

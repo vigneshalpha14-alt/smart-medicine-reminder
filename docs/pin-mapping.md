@@ -12,6 +12,7 @@ These pin assignments match `firmware/config.h` (`LED_PINS[4]`):
 | **Slot 2** | LED 2 – Afternoon | **GPIO 14** | 2200 Ω | Active-HIGH to Common GND | Safe output when SD card is unused (brief boot pulse is harmless). |
 | **Slot 3** | LED 3 – Evening | **GPIO 15** | 2200 Ω | Active-HIGH to Common GND | **Provisional (Boot-strapping MTDO):** Wire active-HIGH to GND so it is not pulled HIGH/shorted. |
 | **Slot 4** | LED 4 – Night | **GPIO 2** | 2200 Ω | Active-HIGH to Common GND | **Provisional (Boot-strapping):** Must NOT be pulled HIGH during serial upload. Wiring active-HIGH to GND keeps it safe during flashing. |
+| **Alert** | Active Buzzer (Optional) | **GPIO 16** | — | `GPIO 16 -> (+)` / `(-) -> GND` | Safe output when camera/PSRAM is unused. Pulses at 500 ms with active reminder LEDs. |
 | **Power / Ground** | Common Ground | **GND** | — | Breadboard `(-)` Rail | All 4 LED cathodes `(-)` connect to this common GND rail. |
 | **Power Input** | USB 5V | **ESP32-CAM-MB Micro-USB** | — | 5V USB Cable | Powers the ESP32-CAM regulator (onboard 3.3V). **Never connect 5V to any GPIO!** |
 

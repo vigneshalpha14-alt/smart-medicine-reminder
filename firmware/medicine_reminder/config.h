@@ -36,9 +36,11 @@ const uint8_t LED_PINS[4] = {
   LED_PIN_NIGHT
 };
 
-// Optional Buzzer Support (Disabled by default; not a mandatory dependency)
-#define ENABLE_OPTIONAL_BUZZER false
-#define BUZZER_PIN 16  // Only used if ENABLE_OPTIONAL_BUZZER is true
+// Optional Buzzer Support (GPIO 16 - safe when camera/PSRAM is unused)
+// Wire: GPIO 16 -> Buzzer (+) | Buzzer (-) -> Common GND Rail
+#define ENABLE_OPTIONAL_BUZZER true
+#define BUZZER_PIN 16
+#define REMINDER_BLINK_INTERVAL_MS 500UL
 
 // Default Reminder Auto-Off Duration (milliseconds)
 #define DEFAULT_LED_DURATION_MS 60000UL

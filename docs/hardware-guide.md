@@ -59,6 +59,7 @@ Because the **ESP32-CAM-MB** has female headers that cover the ESP32-CAM's male 
    - **LED 2 (Afternoon):** `GPIO 14` → `2200 Ω Resistor` → `LED 2 (+)` → `LED 2 (-)` → `Common GND Rail`
    - **LED 3 (Evening):** `GPIO 15` → `2200 Ω Resistor` → `LED 3 (+)` → `LED 3 (-)` → `Common GND Rail`
    - **LED 4 (Night):** `GPIO 2` → `2200 Ω Resistor` → `LED 4 (+)` → `LED 4 (-)` → `Common GND Rail`
+   - **Buzzer (Optional Alert):** `GPIO 16` → `Buzzer (+)` | `Buzzer (-)` → `Common GND Rail` *(pulses at 500 ms in sync with blinking reminder LEDs)*
 4. **Verify before powering:** Double-check that **no wire connects 5V or 3.3V directly to any LED or GPIO**, and that every LED has its own 2200 Ω resistor.
 5. Plug the USB cable back into the ESP32-CAM-MB and click **Connect ESP32** in Chrome/Edge to select `COM3`.
 

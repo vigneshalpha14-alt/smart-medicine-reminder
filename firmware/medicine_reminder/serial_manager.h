@@ -218,6 +218,15 @@ public:
       leds.setLed((uint8_t)(slotNum - 1), false, false);
       sendStatus(leds, wifi, tm);
       sendInfo("Reminder acknowledged");
+    } else if (type == "testReminder") {
+      long slotNum = 1;
+      if (!extractInt(line, "slot", slotNum) || slotNum < 1 || slotNum > 4) {
+        sendError("Invalid testReminder slot (1-4)");
+        return;
+      }
+      leds.setLed((uint8_t)(slotNum - 1), true, true);
+      sendReminder((uint8_t)slotNum, scheds.getSlot((uint8_t)slotNum));
+      sendStatus(leds, wifi, tm);
     } else if (type == "syncTime") {
       tm.syncNow(wifi.isConnected());
       sendTime(tm);
