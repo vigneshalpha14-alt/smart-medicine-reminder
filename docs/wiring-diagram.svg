@@ -68,9 +68,9 @@
     <text x="476" y="406" text-anchor="middle" fill="#cbd5e1">GND</text>
     <circle cx="510" cy="402" r="5" fill="#0f172a" stroke="#cbd5e1" stroke-width="1.5"/>
 
-    <!-- GPIO 16 Buzzer -->
+    <!-- GPIO 4 Buzzer -->
     <rect x="442" y="422" width="68" height="22" rx="4" fill="#334155"/>
-    <text x="476" y="437" text-anchor="middle">GPIO 16</text>
+    <text x="476" y="437" text-anchor="middle">GPIO 4</text>
     <circle cx="510" cy="433" r="5" fill="#ec4899"/>
   </g>
 
@@ -93,14 +93,14 @@
   <path d="M515,367 L630,367" stroke="#8b5cf6" stroke-width="3" fill="none"/>
   <!-- GND -> Common GND Rail -->
   <path d="M515,402 L555,402 L555,438 L615,438" stroke="#0f172a" stroke-width="3.5" fill="none"/>
-  <!-- GPIO 16 -> Buzzer (+) -->
+  <!-- GPIO 4 -> Buzzer (+) -->
   <path d="M515,433 L545,433 L545,455 L750,455 L750,415" stroke="#ec4899" stroke-width="2.5" fill="none"/>
 
   <!-- Buzzer on Breadboard -->
   <g transform="translate(725, 388)">
     <circle cx="25" cy="14" r="14" fill="#fdf2f8" stroke="#db2777" stroke-width="2"/>
     <text x="25" y="18" font-size="10" font-weight="700" text-anchor="middle" fill="#9d174d">BZ</text>
-    <text x="48" y="18" font-size="12" font-weight="700" fill="#0f172a">Buzzer (GPIO 16 to GND)</text>
+    <text x="48" y="18" font-size="12" font-weight="700" fill="#0f172a">Buzzer (GPIO 4 to GND)</text>
   </g>
 
   <!-- 4 LED Rows on Breadboard -->
