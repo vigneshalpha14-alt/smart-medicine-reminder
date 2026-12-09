@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Medicine Reminder &amp; Storage System</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10.5 20.5 19 12a4.95 4.95 0 1 0-7-7L3.5 13.5a4.95 4.95 0 1 0 7 7Z" />
+            <path d="m8.5 8.5 7 7" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">MedRemind IoT</span>
+          <span class="brand-subtitle">ESP32-CAM Controller</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Dashboard sections">
+        <button class="nav-item active" data-section="home" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+          <span>Home Dashboard</span>
+        </button>
+        <button class="nav-item" data-section="medicines" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg>
+          <span>Medicines</span>
+        </button>
+        <button class="nav-item" data-section="schedules" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span>Reminder Slots</span>
+        </button>
+        <button class="nav-item" data-section="device" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></svg>
+          <span>Device Control</span>
+        </button>
+        <button class="nav-item" data-section="history" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
+          <span>Reminder History</span>
+        </button>
+        <button class="nav-item" data-section="settings" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="hardware-note">
+          <span class="dot-info"></span>
+          <span>ESP32-CAM (Camera Disabled)</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+      <!-- Top Header Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle navigation">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div>
+            <h1 class="project-heading">IoT-Based Smart Medicine Reminder &amp; Storage System</h1>
+            <p class="topbar-clock" id="topbarClock">Loading date &amp; time...</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="connection-pill disconnected" id="connectionBadge" role="status" aria-live="polite">
+            <span class="status-dot"></span>
+            <span id="connectionStatusText">Disconnected</span>
+          </div>
+          <button class="btn btn-primary" id="connectBtn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg>
+            <span>Connect ESP32</span>
+          </button>
+          <button class="btn btn-outline-danger hidden" id="disconnectBtn" type="button">Disconnect</button>
+        </div>
+      </header>
+
+      <!-- Web Serial Unsupported / Error Alert Banner -->
+      <div class="alert-banner hidden" id="serialAlertBanner" role="alert">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <span id="serialAlertText"></span>
+        <button class="alert-close" id="closeSerialAlert" type="button" aria-label="Dismiss">&times;</button>
+      </div>
+
+      <!-- Active Reminder Alert Banner (when ESP32 triggers a slot) -->
+      <div class="reminder-live-banner hidden" id="activeReminderBanner" role="alert">
+        <div class="reminder-live-info">
+          <span class="pulse-ring"></span>
+          <div>
+            <strong id="activeReminderTitle">Medicine Reminder Active!</strong>
+            <p id="activeReminderDetails"></p>
+          </div>
+        </div>
+        <div class="reminder-live-actions">
+          <button class="btn btn-light" id="ackReminderBtn" type="button">Acknowledge Alert</button>
+          <button class="btn btn-success" id="confirmIntakeBtn" type="button">Confirm Medicine Intake</button>
+        </div>
+      </div>
+
+      <!-- Main View Container -->
+      <main class="content-area">
+        <!-- A. HOME DASHBOARD -->
+        <section class="view-section active" id="section-home">
+          <div class="section-header">
+            <h2>Home Dashboard</h2>
+            <p>Overview of your medicine storage box, ESP32-CAM serial link, and upcoming reminders.</p>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card">
+              <div class="stat-icon blue">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg>
+              </div>
+              <div class="stat-body">
+                <span class="stat-label">Total Medicines</span>
+                <strong class="stat-value" id="statTotalMedicines">0</strong>
+              </div>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-icon amber">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <div class="stat-body">
+                <span class="stat-label">Upcoming Reminders</span>
+                <strong class="stat-value" id="statUpcomingReminders">0</strong>
+              </div>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-icon green">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              </div>
+              <div class="stat-body">
+                <span class="stat-label">Completed Reminders</span>
+                <strong class="stat-value" id="statCompletedReminders">0</strong>
+              </div>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-icon slate">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+              </div>
+              <div class="stat-body">
+                <span class="stat-label">ESP32 Connection</span>
+                <strong class="stat-value status-text-disconnected" id="statEspStatus">Disconnected</strong>
+              </div>
+            </article>
+          </div>
+
+          <div class="home-grid">
+            <div class="card next-reminder-card">
+              <div class="card-header">
+                <h3>Next Medicine Reminder</h3>
+                <span class="badge badge-blue" id="nextReminderSlotBadge">No active slot</span>
+              </div>
+              <div class="next-reminder-body" id="nextReminderContent">
+                <p class="muted-text">Enable a reminder slot in Reminder Slots to see your next scheduled dose.</p>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>Current Date &amp; Time</h3>
+                <span class="badge" id="ntpSyncBadge">ESP32 NTP: Unknown</span>
+              </div>
+              <div class="clock-display">
+                <div class="big-time" id="homeBigTime">--:--:--</div>
+                <div class="big-date" id="homeBigDate">---</div>
+                <p class="muted-text" id="espTimeComparison">Connect ESP32 via USB Serial to view hardware NTP time.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>4-Slot Compartment Overview</h3>
+              <button class="btn btn-sm btn-secondary" id="homeSyncSchedulesBtn" type="button">Sync Schedules to ESP32</button>
+            </div>
+            <div class="slots-mini-grid" id="homeSlotsOverview"></div>
+          </div>
+        </section>
+
+        <!-- B. MEDICINE MANAGEMENT -->
+        <section class="view-section" id="section-medicines">
+          <div class="section-header">
+            <h2>Medicine Management</h2>
+            <p>Add, edit, and organize medicines stored in your compartment box.</p>
+          </div>
+
+          <div class="two-col-grid">
+            <div class="card">
+              <div class="card-header">
+                <h3 id="medicineFormTitle">Add New Medicine</h3>
+              </div>
+              <form id="medicineForm" class="form-stack">
+                <input type="hidden" id="medicineEditId" value="" />
+                <div class="form-group">
+                  <label for="medicineName">Medicine Name</label>
+                  <input type="text" id="medicineName" placeholder="e.g., Paracetamol 500mg" required maxlength="40" />
+                </div>
+                <div class="form-group">
+                  <label for="medicineDosage">Dosage Information</label>
+                  <input type="text" id="medicineDosage" placeholder="e.g., 1 tablet after meal" required maxlength="60" />
+                </div>
+                <div class="form-group">
+                  <label for="medicineTiming">Preferred Timing Slot</label>
+                  <select id="medicineTiming" required>
+                    <option value="Morning">Morning (LED 1)</option>
+                    <option value="Afternoon">Afternoon (LED 2)</option>
+                    <option value="Evening">Evening (LED 3)</option>
+                    <option value="Night">Night (LED 4)</option>
+                  </select>
+                </div>
+                <div class="form-actions">
+                  <button class="btn btn-primary" type="submit" id="saveMedicineBtn">Save Medicine</button>
+                  <button class="btn btn-secondary hidden" type="button" id="cancelEditMedicineBtn">Cancel Edit</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>Stored Medicines</h3>
+                <span class="badge badge-blue" id="medicineCountBadge">0 items</span>
+              </div>
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Medicine</th>
+                      <th>Dosage</th>
+                      <th>Timing</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="medicinesTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- C. REMINDER SCHEDULING -->
+        <section class="view-section" id="section-schedules">
+          <div class="section-header-row">
+            <div>
+              <h2>Reminder Scheduling (4 Slots)</h2>
+              <p>Configure Morning, Afternoon, Evening, and Night slots. Saving syncs directly to ESP32 NVS memory when connected.</p>
+            </div>
+            <button class="btn btn-primary" id="syncAllSchedulesBtn" type="button">Sync All to ESP32</button>
+          </div>
+
+          <datalist id="savedMedicinesDatalist"></datalist>
+          <div class="slots-grid" id="scheduleSlotsContainer"></div>
+        </section>
+
+        <!-- D. DEVICE CONTROL -->
+        <section class="view-section" id="section-device">
+          <div class="section-header">
+            <h2>Device Control &amp; Serial Monitor</h2>
+            <p>Control the 4 compartment LEDs directly on the ESP32-CAM hardware via Web Serial.</p>
+          </div>
+
+          <div class="device-status-grid">
+            <div class="card">
+              <div class="card-header">
+                <h3>Hardware Status</h3>
+                <span class="badge" id="deviceConnBadge">Disconnected</span>
+              </div>
+              <dl class="status-dl">
+                <div>
+                  <dt>Device State</dt>
+                  <dd id="deviceCurrentState">Not connected</dd>
+                </div>
+                <div>
+                  <dt>Wi-Fi / NTP Time</dt>
+                  <dd id="deviceNtpStatus">Unknown</dd>
+                </div>
+                <div>
+                  <dt>Last Serial Message</dt>
+                  <dd class="mono-box" id="lastSerialMessage">None yet</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>Manual LED Testing (Real Hardware)</h3>
+                <button class="btn btn-sm btn-outline-danger" id="allLedsOffBtn" type="button" disabled>All LEDs Off</button>
+              </div>
+              <p class="muted-text mb-12" id="ledControlHint">Connect ESP32 via USB Serial (115200 baud) to enable manual LED controls.</p>
+              <div class="led-grid" id="ledControlGrid"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>Live Serial JSON Log</h3>
+              <button class="btn btn-sm btn-secondary" id="clearSerialLogBtn" type="button">Clear Log</button>
+            </div>
+            <div class="serial-log" id="serialLogOutput" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <!-- E. REMINDER HISTORY -->
+        <section class="view-section" id="section-history">
+          <div class="section-header-row">
+            <div>
+              <h2>Reminder History</h2>
+              <p>Track reminder activations, alert acknowledgements, and confirmed medicine intakes.</p>
+            </div>
+            <button class="btn btn-sm btn-outline-danger" id="clearHistoryBtn" type="button">Clear History</button>
+          </div>
+
+          <div class="card">
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Medicine Name</th>
+                    <th>Slot</th>
+                    <th>Scheduled Time</th>
+                    <th>Activation Time</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="historyTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- F. SETTINGS -->
+        <section class="view-section" id="section-settings">
+          <div class="section-header">
+            <h2>Settings &amp; Configuration</h2>
+            <p>Manage Web Serial connection, ESP32 Wi-Fi credentials, NTP time sync, and dashboard preferences.</p>
+          </div>
+
+          <div class="two-col-grid">
+            <div class="card">
+              <div class="card-header">
+                <h3>ESP32 Serial Connection</h3>
+              </div>
+              <ul class="info-list">
+                <li><strong>Supported Browsers:</strong> Desktop Google Chrome or Microsoft Edge</li>
+                <li><strong>Required Context:</strong> HTTPS (GitHub Pages) or <code>localhost</code></li>
+                <li><strong>Baud Rate:</strong> <code>115200</code> bps (8N1, newline-delimited JSON)</li>
+                <li><strong>Port Selection:</strong> Click <em>Connect ESP32</em> and pick your USB-Serial port (e.g., <code>COM3</code>)</li>
+              </ul>
+              <div class="form-actions mt-12">
+                <button class="btn btn-primary" id="settingsConnectBtn" type="button">Connect ESP32</button>
+                <button class="btn btn-outline-danger hidden" id="settingsDisconnectBtn" type="button">Disconnect</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>Time Synchronization (NTP)</h3>
+                <span class="badge" id="settingsNtpBadge">Not Synced</span>
+              </div>
+              <p class="muted-text mb-12">No DS3231 RTC is used. The ESP32-CAM connects to Wi-Fi independently and syncs time via NTP.</p>
+              <dl class="status-dl">
+                <div>
+                  <dt>ESP32 Reported Time</dt>
+                  <dd id="settingsEspTime">--:--</dd>
+                </div>
+                <div>
+                  <dt>Browser Local Time</dt>
+                  <dd id="settingsBrowserTime">--:--</dd>
+                </div>
+              </dl>
+              <button class="btn btn-secondary mt-12" id="requestTimeSyncBtn" type="button" disabled>Request Time Status / NTP Resync</button>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>Wi-Fi Configuration (Safe NVS Provisioning)</h3>
+              </div>
+              <p class="muted-text mb-12">Send Wi-Fi credentials over USB Serial directly into ESP32 NVS flash. Credentials are never saved in browser storage or GitHub.</p>
+              <form id="wifiConfigForm" class="form-stack">
+                <div class="form-group">
+                  <label for="wifiSsid">Wi-Fi SSID (2.4 GHz)</label>
+                  <input type="text" id="wifiSsid" placeholder="Your 2.4 GHz Wi-Fi name" required />
+                </div>
+                <div class="form-group">
+                  <label for="wifiPassword">Wi-Fi Password</label>
+                  <input type="password" id="wifiPassword" placeholder="Your Wi-Fi password" />
+                </div>
+                <button class="btn btn-primary" id="sendWifiBtn" type="submit" disabled>Send Wi-Fi to ESP32</button>
+              </form>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>Dashboard &amp; Hardware Preferences</h3>
+              </div>
+              <form id="dashboardSettingsForm" class="form-stack">
+                <div class="form-group">
+                  <label for="ledDurationInput">LED Reminder Auto-Off Duration (seconds)</label>
+                  <input type="number" id="ledDurationInput" min="10" max="600" value="60" />
+                </div>
+                <div class="form-group">
+                  <label for="timezoneOffsetInput">Timezone Offset (hours from UTC, e.g., 5.5 for IST)</label>
+                  <input type="number" id="timezoneOffsetInput" step="0.5" min="-12" max="14" value="5.5" />
+                </div>
+                <div class="form-actions">
+                  <button class="btn btn-primary" type="submit">Save Preferences</button>
+                  <button class="btn btn-outline-danger" id="resetLocalDataBtn" type="button">Reset Local Data</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/serial.js"></script>
+  <script src="js/medicines.js"></script>
+  <script src="js/scheduler.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+# Credentials and local secrets (NEVER commit Wi-Fi passwords)
+firmware/secrets.h
+firmware/wifi_credentials.h
+*.env
+.env*
+
+# Build artifacts & Arduino/PlatformIO outputs
+*.bin
+*.elf
+*.map
+build/
+.pio/
+.vscode/
+
+# Node / temporary tools
+node_modules/
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
