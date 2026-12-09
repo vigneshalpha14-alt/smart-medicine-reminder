@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Project Report — IoT-Based Smart Medicine Reminder and Storage System</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 16mm 15mm;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: #0f172a;
+      background: #ffffff;
+      line-height: 1.5;
+      font-size: 11pt;
+    }
+    .page {
+      page-break-after: always;
+      padding-bottom: 10px;
+    }
+    .page:last-child { page-break-after: auto; }
+    .header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #2563eb;
+      padding-bottom: 8px;
+      margin-bottom: 16px;
+    }
+    .header-bar .title-main {
+      font-size: 15pt;
+      font-weight: 700;
+      color: #1e3a8a;
+    }
+    .header-bar .meta {
+      font-size: 9.5pt;
+      color: #475569;
+      text-align: right;
+    }
+    h2 {
+      font-size: 13pt;
+      color: #1d4ed8;
+      border-left: 4px solid #2563eb;
+      padding-left: 10px;
+      margin: 14px 0 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    h3 {
+      font-size: 11pt;
+      color: #0f172a;
+      margin: 10px 0 6px;
+    }
+    p { margin-bottom: 8px; color: #1e293b; }
+    .step-list {
+      margin: 8px 0 14px 18px;
+    }
+    .step-list li {
+      margin-bottom: 8px;
+    }
+    .img-frame {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 8px;
+      background: #f8fafc;
+      margin: 10px 0 14px;
+      text-align: center;
+    }
+    .img-frame img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 4px;
+    }
+    .img-caption {
+      font-size: 9pt;
+      color: #475569;
+      margin-top: 6px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 14px;
+      font-size: 9.5pt;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 6px 8px;
+      text-align: left;
+    }
+    th {
+      background: #eff6ff;
+      color: #1e3a8a;
+      font-weight: 700;
+    }
+    tr:nth-child(even) td { background: #f8fafc; }
+    .code-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      font-family: Consolas, monospace;
+      font-size: 8.5pt;
+      padding: 10px 12px;
+      border-radius: 6px;
+      margin: 8px 0 12px;
+      white-space: pre-wrap;
+    }
+    .result-box {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-left: 4px solid #10b981;
+      padding: 12px 14px;
+      border-radius: 6px;
+      margin-top: 12px;
+    }
+    .no-print {
+      text-align: right;
+      margin-bottom: 12px;
+    }
+    @media print {
+      .no-print { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="no-print">
+    <button onclick="window.print()" style="padding:8px 16px;background:#2563eb;color:#fff;border:none;border-radius:6px;cursor:pointer;font-weight:600;">Print / Save as PDF</button>
+  </div>
+
+  <!-- PAGE 1: AIM & PROCEDURE -->
+  <div class="page">
+    <div class="header-bar">
+      <div class="title-main">IoT-Based Smart Medicine Reminder and Storage System Using ESP32-CAM</div>
+      <div class="meta">Date: 09-12-2026<br/>Platform: ESP32-CAM + Web Serial</div>
+    </div>
+
+    <h2>Aim</h2>
+    <p>
+      To design and develop an IoT-Based Smart Medicine Reminder and Storage System using an
+      <strong>ESP32-CAM</strong> (used strictly as a Wi-Fi microcontroller with the camera disabled),
+      four compartment indicator LEDs, an active buzzer, NTP time synchronization, and a static
+      <strong>Web Serial API</strong> dashboard hosted on GitHub Pages.
+    </p>
+
+    <h2>Procedure</h2>
+    <ol class="step-list">
+      <li><strong>Step 1 (Hardware Assembly):</strong> Flash the Arduino C++ firmware onto the AI-Thinker ESP32-CAM using the ESP32-CAM-MB USB programmer, then place the ESP32-CAM on a breadboard and bridge <code>5V</code>, <code>GND</code>, <code>U0T</code>, and <code>U0R</code>. Connect four white LEDs with individual 2200 &Omega; resistors to <code>GPIO 13, 14, 15, 2</code> and an optional buzzer to <code>GPIO 4</code>.</li>
+      <li><strong>Step 2 (Wi-Fi &amp; NTP Synchronization):</strong> Connect the ESP32-CAM to the browser via USB Web Serial (<code>COM3</code> at <code>115200</code> baud) and provision 2.4 GHz Wi-Fi credentials into ESP32 NVS flash so the microcontroller synchronizes real-time clock data via NTP (<code>pool.ntp.org</code>) without an external RTC module.</li>
+      <li><strong>Step 3 (Medicine &amp; Schedule Persistence):</strong> Add medicines and configure four daily reminder slots (Morning, Afternoon, Evening, Night) in the dashboard. Schedules are saved in browser <code>localStorage</code> and transmitted as newline-delimited JSON to ESP32 NVS (<code>Preferences</code>) so they survive reboots.</li>
+      <li><strong>Step 4 (Real-Time Alert &amp; Device Control):</strong> When the NTP time matches an enabled slot, the ESP32-CAM blinks the corresponding compartment LED at 500 ms intervals, pulses the buzzer, and emits a JSON <code>reminder</code> event to the dashboard.</li>
+      <li><strong>Step 5 (Acknowledgement &amp; History Logging):</strong> The user silences the alert via <em>Acknowledge Alert</em> or logs completion via <em>Confirm Medicine Intake</em>, updating the Reminder History table and turning off the hardware LED and buzzer.</li>
+    </ol>
+
+    <h3>Hardware Components Used</h3>
+    <table>
+      <thead>
+        <tr><th>#</th><th>Component</th><th>Qty</th><th>Role in System</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>ESP32-CAM Module (Camera Unused)</td><td>1</td><td>Wi-Fi microcontroller, NTP clock, NVS storage, GPIO control</td></tr>
+        <tr><td>2</td><td>ESP32-CAM-MB Programmer</td><td>1</td><td>USB-to-Serial (CH340) flashing &amp; <code>COM3</code> Web Serial bridge</td></tr>
+        <tr><td>3</td><td>White LEDs (5 mm)</td><td>4</td><td>Visual indicators for Morning, Afternoon, Evening, Night</td></tr>
+        <tr><td>4</td><td>2200 &Omega; Resistors</td><td>4</td><td>Current-limiting protection for each LED</td></tr>
+        <tr><td>5</td><td>Active Buzzer</td><td>1</td><td>Audible alert on <code>GPIO 4</code> synced with blinking LEDs</td></tr>
+        <tr><td>6</td><td>Breadboard, Jumpers, 5V USB, Storage Box</td><td>1 set</td><td>4-compartment physical medicine enclosure &amp; wiring</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- PAGE 2: DASHBOARD -->
+  <div class="page">
+    <div class="header-bar">
+      <div class="title-main">Dashboard Interface (GitHub Pages HTTPS)</div>
+      <div class="meta">Web Serial API @ 115200 baud</div>
+    </div>
+
+    <h2>Dashboard</h2>
+    <p>
+      The responsive static dashboard runs on GitHub Pages (HTTPS) and connects directly to the ESP32-CAM over USB Serial (<code>COM3</code>) in desktop Google Chrome or Microsoft Edge without requiring a Node.js backend.
+    </p>
+
+    <div class="img-frame">
+      <img src="dashboard-preview.png" alt="Smart Medicine Reminder Web Dashboard Screenshot" />
+      <div class="img-caption">Figure 1: Live Web Serial Dashboard — Home Overview, Connection Status, Clock &amp; 4-Slot Compartments</div>
+    </div>
+
+    <h3>Dashboard Capabilities</h3>
+    <table>
+      <thead>
+        <tr><th>Section</th><th>Functionality</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Home Dashboard</strong></td><td>Displays real ESP32 serial status, total medicines, upcoming/completed reminders, live clock, and next dose.</td></tr>
+        <tr><td><strong>Medicines</strong></td><td>Add, edit, and delete medicine names, dosages, and preferred timing slots.</td></tr>
+        <tr><td><strong>Reminder Slots</strong></td><td>Configure Morning, Afternoon, Evening, and Night times and sync directly to ESP32 NVS flash.</td></tr>
+        <tr><td><strong>Device Control</strong></td><td>Manual ON/OFF &amp; <em>Test Alert</em> (blink + buzzer) for LEDs 1–4 with live TX/RX JSON serial monitor.</td></tr>
+        <tr><td><strong>Reminder History</strong></td><td>Distinguishes <em>Triggered</em>, <em>Acknowledged (Alert Silenced)</em>, and <em>Confirmed Intake (Taken)</em>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- PAGE 3: DATABASE & PERSISTENT STORAGE -->
+  <div class="page">
+    <div class="header-bar">
+      <div class="title-main">Database &amp; Persistent Storage Schema</div>
+      <div class="meta">ESP32 NVS Flash + Browser LocalStorage</div>
+    </div>
+
+    <h2>Database</h2>
+    <p>
+      Because the system is serverless (hosted on GitHub Pages) and standalone on hardware, persistence is split across two structured stores: <strong>ESP32 NVS (<code>Preferences</code>)</strong> on flash memory and <strong>Browser <code>localStorage</code></strong> tables.
+    </p>
+
+    <h3>1. ESP32 NVS Flash Tables (<code>Preferences.h</code>)</h3>
+    <table>
+      <thead>
+        <tr><th>Namespace</th><th>Keys</th><th>Type</th><th>Description</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>med_sched</code></td><td><code>s0_en..s3_en</code>, <code>s0_med..s3_med</code>, <code>s0_tm..s3_tm</code></td><td>bool / String</td><td>Stores enabled flag, medicine name, and <code>HH:MM</code> time for Slots 1–4 across reboots.</td></tr>
+        <tr><td><code>med_wifi</code></td><td><code>ssid</code>, <code>pass</code></td><td>String</td><td>Stores 2.4 GHz Wi-Fi credentials provisioned safely over USB Serial.</td></tr>
+        <tr><td><code>med_time</code></td><td><code>tzOffset</code></td><td>long</td><td>Stores timezone offset in seconds (e.g., <code>19800</code> for UTC+05:30 IST).</td></tr>
+      </tbody>
+    </table>
+
+    <h3>2. Browser Storage Tables (<code>localStorage</code>)</h3>
+    <table>
+      <thead>
+        <tr><th>Storage Key</th><th>Sample Record Structure</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>smr_medicines_v1</code></td><td><code>{"id":"med_1733...","name":"Paracetamol 500mg","dosage":"1 tablet after meal","timing":"Afternoon"}</code></td></tr>
+        <tr><td><code>smr_schedules_v1</code></td><td><code>{"slot":1,"label":"Morning","medicine":"Vitamin D3","time":"08:00","enabled":true}</code></td></tr>
+        <tr><td><code>smr_history_v1</code></td><td><code>{"id":"hist_1733...","slot":1,"medicine":"Vitamin D3","scheduledTime":"08:00","status":"confirmed"}</code></td></tr>
+        <tr><td><code>smr_settings_v1</code></td><td><code>{"ledDurationSec":60,"timezoneOffsetHours":5.5}</code></td></tr>
+      </tbody>
+    </table>
+
+    <h3>3. Newline-Delimited JSON Protocol (Serial @ 115200)</h3>
+    <div class="code-box">TX (Dashboard -> ESP32): {"type":"setSchedule","slot":1,"medicine":"Vitamin D3","time":"08:00","enabled":true}
+TX (Dashboard -> ESP32): {"type":"ledTest","led":1,"state":true}
+TX (Dashboard -> ESP32): {"type":"testReminder","slot":1}
+RX (ESP32 -> Dashboard): {"type":"status","connected":true,"leds":[true,false,false,false],"wifiConnected":true,"timeSynced":true}
+RX (ESP32 -> Dashboard): {"type":"reminder","slot":1,"medicine":"Vitamin D3","time":"08:00"}
+RX (ESP32 -> Dashboard): {"type":"time","synchronized":true,"currentTime":"08:00"}</div>
+  </div>
+
+  <!-- PAGE 4: CIRCUIT CONNECTIONS -->
+  <div class="page">
+    <div class="header-bar">
+      <div class="title-main">Circuit Connection &amp; Pin Mapping</div>
+      <div class="meta">AI-Thinker ESP32-CAM (Camera Disabled)</div>
+    </div>
+
+    <h2>Circuit Connection</h2>
+    <div class="img-frame">
+      <img src="wiring-diagram.png" alt="ESP32-CAM Hardware Wiring Diagram" />
+      <div class="img-caption">Figure 2: Full Breadboard Wiring — ESP32-CAM-MB 4-Wire Serial Bridge, 4 White LEDs (2200 &Omega;), and GPIO 4 Buzzer</div>
+    </div>
+
+    <table>
+      <thead>
+        <tr><th>Slot / Function</th><th>ESP32-CAM Pin</th><th>Component</th><th>Boot / Safety Note</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>LED 1 – Morning</td><td><code>GPIO 13</code></td><td>2200 &Omega; + White LED (+)</td><td>Safe output (SD card unused)</td></tr>
+        <tr><td>LED 2 – Afternoon</td><td><code>GPIO 14</code></td><td>2200 &Omega; + White LED (+)</td><td>Safe output (SD card unused)</td></tr>
+        <tr><td>LED 3 – Evening</td><td><code>GPIO 15</code></td><td>2200 &Omega; + White LED (+)</td><td>Boot-strapping pin (wire active-HIGH to GND)</td></tr>
+        <tr><td>LED 4 – Night</td><td><code>GPIO 2</code></td><td>2200 &Omega; + White LED (+)</td><td>Boot-strapping pin (active-HIGH to GND keeps upload safe)</td></tr>
+        <tr><td>Buzzer Alert</td><td><code>GPIO 4</code></td><td>Active Buzzer (+)</td><td>Safe output (avoids GPIO 16 PSRAM conflict)</td></tr>
+        <tr><td>Common Ground</td><td><code>GND</code></td><td>Breadboard (-) Rail</td><td>All LED cathodes (-) &amp; buzzer (-) connect here</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- PAGE 5: SYSTEM ARCHITECTURE & RESULT -->
+  <div class="page">
+    <div class="header-bar">
+      <div class="title-main">System Interaction &amp; Architecture</div>
+      <div class="meta">End-to-End IoT Data Flow</div>
+    </div>
+
+    <h2>Interaction of Hardware Architecture with Web Dashboard</h2>
+    <div class="img-frame">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 260" width="100%" height="230" font-family="Segoe UI, Arial, sans-serif">
+        <rect x="10" y="10" width="900" height="240" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+        <!-- Layer 1 -->
+        <rect x="28" y="40" width="180" height="180" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+        <text x="118" y="64" font-size="12" font-weight="700" text-anchor="middle" fill="#1e3a8a">1. Hardware Layer</text>
+        <text x="118" y="92" font-size="11" text-anchor="middle" fill="#334155">ESP32-CAM (No Camera)</text>
+        <text x="118" y="116" font-size="11" text-anchor="middle" fill="#334155">4x White LEDs (GPIO 13,14,15,2)</text>
+        <text x="118" y="140" font-size="11" text-anchor="middle" fill="#334155">Buzzer (GPIO 4)</text>
+        <text x="118" y="164" font-size="11" text-anchor="middle" fill="#334155">NVS Flash (Preferences)</text>
+        <text x="118" y="188" font-size="11" text-anchor="middle" fill="#334155">Wi-Fi NTP (pool.ntp.org)</text>
+
+        <!-- Arrow 1->2 -->
+        <line x1="208" y1="130" x2="252" y2="130" stroke="#2563eb" stroke-width="2.5"/>
+        <polygon points="252,125 262,130 252,135" fill="#2563eb"/>
+        <text x="235" y="118" font-size="9" text-anchor="middle" fill="#475569">USB</text>
+
+        <!-- Layer 2 -->
+        <rect x="262" y="40" width="180" height="180" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+        <text x="352" y="64" font-size="12" font-weight="700" text-anchor="middle" fill="#065f46">2. Serial Bridge</text>
+        <text x="352" y="96" font-size="11" text-anchor="middle" fill="#334155">ESP32-CAM-MB (CH340)</text>
+        <text x="352" y="122" font-size="11" text-anchor="middle" fill="#334155">COM3 @ 115200 baud</text>
+        <text x="352" y="148" font-size="11" text-anchor="middle" fill="#334155">Browser Web Serial API</text>
+        <text x="352" y="174" font-size="11" text-anchor="middle" fill="#334155">Newline-Delimited JSON</text>
+
+        <!-- Arrow 2->3 -->
+        <line x1="442" y1="130" x2="486" y2="130" stroke="#10b981" stroke-width="2.5"/>
+        <polygon points="486,125 496,130 486,135" fill="#10b981"/>
+        <text x="469" y="118" font-size="9" text-anchor="middle" fill="#475569">JSON</text>
+
+        <!-- Layer 3 -->
+        <rect x="496" y="40" width="180" height="180" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+        <text x="586" y="64" font-size="12" font-weight="700" text-anchor="middle" fill="#92400e">3. Application &amp; Storage</text>
+        <text x="586" y="96" font-size="11" text-anchor="middle" fill="#334155">Medicine CRUD Manager</text>
+        <text x="586" y="122" font-size="11" text-anchor="middle" fill="#334155">4-Slot Scheduler</text>
+        <text x="586" y="148" font-size="11" text-anchor="middle" fill="#334155">History &amp; Intake Tracker</text>
+        <text x="586" y="174" font-size="11" text-anchor="middle" fill="#334155">Browser localStorage</text>
+
+        <!-- Arrow 3->4 -->
+        <line x1="676" y1="130" x2="720" y2="130" stroke="#f59e0b" stroke-width="2.5"/>
+        <polygon points="720,125 730,130 720,135" fill="#f59e0b"/>
+        <text x="703" y="118" font-size="9" text-anchor="middle" fill="#475569">UI</text>
+
+        <!-- Layer 4 -->
+        <rect x="730" y="40" width="162" height="180" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+        <text x="811" y="64" font-size="12" font-weight="700" text-anchor="middle" fill="#0f172a">4. Presentation</text>
+        <text x="811" y="96" font-size="11" text-anchor="middle" fill="#334155">GitHub Pages (HTTPS)</text>
+        <text x="811" y="122" font-size="11" text-anchor="middle" fill="#334155">Responsive Dashboard</text>
+        <text x="811" y="148" font-size="11" text-anchor="middle" fill="#334155">Live Alert Banner</text>
+        <text x="811" y="174" font-size="11" text-anchor="middle" fill="#334155">Manual LED &amp; Buzzer Test</text>
+      </svg>
+      <div class="img-caption">Figure 3: Four-Layer System Interaction &amp; Data Flow Architecture</div>
+    </div>
+
+    <h2>Result</h2>
+    <div class="result-box">
+      <p style="margin:0;">
+        The <strong>IoT-Based Smart Medicine Reminder and Storage System</strong> was successfully designed, flashed onto the AI-Thinker ESP32-CAM via <code>COM3</code>, connected to the GitHub Pages HTTPS dashboard using the Web Serial API, and verified to control the four compartment LEDs, blink with the <code>GPIO 4</code> buzzer during reminder alerts, persist schedules in NVS flash, and log acknowledgements and medicine intake history.
+      </p>
+    </div>
+  </div>
+
+  <!-- PAGE 6: PO & PSO MAPPING -->
+  <div class="page">
+    <div class="header-bar">
+      <div class="title-main">Programme Outcomes (POs) &amp; PSOs</div>
+      <div class="meta">IoT-Based Smart Medicine Reminder System</div>
+    </div>
+
+    <h2>Programme Outcomes (POs)</h2>
+    <table>
+      <thead>
+        <tr><th>PO</th><th>Programme Outcome</th><th>Grade</th><th>Project Justification</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>PO1</td><td>Engineering Knowledge</td><td>3</td><td>Applies embedded systems, Wi-Fi networking, and web engineering concepts.</td></tr>
+        <tr><td>PO2</td><td>Problem Analysis</td><td>3</td><td>Identifies missed-dose medication problems and designs 4-slot automated reminders.</td></tr>
+        <tr><td>PO3</td><td>Design/Development of Solutions</td><td>3</td><td>Develops an integrated ESP32-CAM hardware + static Web Serial dashboard solution.</td></tr>
+        <tr><td>PO4</td><td>Conduct Investigations</td><td>2</td><td>Tests GPIO boot-strapping, PSRAM pin constraints, and NTP synchronization.</td></tr>
+        <tr><td>PO5</td><td>Engineering Tool Usage</td><td>3</td><td>Uses Arduino CLI/IDE, ESP32-CAM-MB, Web Serial API, Git, and GitHub Pages.</td></tr>
+        <tr><td>PO6</td><td>The Engineer and the World</td><td>3</td><td>Improves medication adherence and healthcare safety for patients and elderly users.</td></tr>
+        <tr><td>PO7</td><td>Ethics</td><td>2</td><td>Protects Wi-Fi credentials in NVS flash without exposing secrets in source control.</td></tr>
+        <tr><td>PO8</td><td>Individual and Collaborative Teamwork</td><td>2</td><td>Coordinates hardware wiring, firmware modules, and frontend integration.</td></tr>
+        <tr><td>PO9</td><td>Communication</td><td>2</td><td>Documents system architecture, wiring diagrams, and serial JSON protocols clearly.</td></tr>
+        <tr><td>PO10</td><td>Project Management and Finance</td><td>2</td><td>Delivers a low-cost cardboard storage solution without paid cloud hosting or RTCs.</td></tr>
+        <tr><td>PO11</td><td>Life-Long Learning</td><td>3</td><td>Applies modern browser hardware APIs (Web Serial) and CI/CD (GitHub Actions).</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Programme Specific Outcomes (PSOs)</h2>
+    <table>
+      <thead>
+        <tr><th>PSO</th><th>Programme Specific Outcome</th><th>Grade</th><th>Project Justification</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>PSO1</td><td>Computing solutions using foundational CSE concepts</td><td>3</td><td>Uses non-blocking <code>millis()</code> scheduling, JSON parsing, and NVS persistence.</td></tr>
+        <tr><td>PSO2</td><td>Software engineering principles for quality software</td><td>3</td><td>Modularizes firmware headers and frontend JS modules with GitHub Actions CI/CD.</td></tr>
+        <tr><td>PSO3</td><td>Adapting to emerging ICT for innovative solutions</td><td>3</td><td>Integrates ESP32-CAM hardware directly with browser Web Serial over HTTPS.</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:9pt;color:#64748b;">Grading scale: 1 – Low contribution | 2 – Moderate contribution | 3 – High contribution.</p>
+  </div>
+
+</body>
+</html>
