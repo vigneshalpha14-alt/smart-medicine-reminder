@@ -185,26 +185,23 @@
       <div class="img-caption">Figure 1: Live Web Serial Dashboard — Home Overview, Connection Status, Clock &amp; 4-Slot Compartments</div>
     </div>
 
-    <h3>Dashboard Capabilities</h3>
-    <table>
-      <thead>
-        <tr><th>Section</th><th>Functionality</th></tr>
-      </thead>
-      <tbody>
-        <tr><td><strong>Home Dashboard</strong></td><td>Displays real ESP32 serial status, total medicines, upcoming/completed reminders, live clock, and next dose.</td></tr>
-        <tr><td><strong>Medicines</strong></td><td>Add, edit, and delete medicine names, dosages, and preferred timing slots.</td></tr>
-        <tr><td><strong>Reminder Slots</strong></td><td>Configure Morning, Afternoon, Evening, and Night times and sync directly to ESP32 NVS flash.</td></tr>
-        <tr><td><strong>Device Control</strong></td><td>Manual ON/OFF &amp; <em>Test Alert</em> (blink + buzzer) for LEDs 1–4 with live TX/RX JSON serial monitor.</td></tr>
-        <tr><td><strong>Reminder History</strong></td><td>Distinguishes <em>Triggered</em>, <em>Acknowledged (Alert Silenced)</em>, and <em>Confirmed Intake (Taken)</em>.</td></tr>
-      </tbody>
-    </table>
+    <div class="img-frame">
+      <img src="dashboard-schedules.png" alt="Smart Medicine Reminder 4-Slot Scheduling Screenshot" />
+      <div class="img-caption">Figure 2: Reminder Scheduling — Morning, Afternoon, Evening &amp; Night Slots Synced to ESP32 NVS</div>
+    </div>
   </div>
 
-  <!-- PAGE 3: DATABASE & PERSISTENT STORAGE -->
+  <!-- PAGE 3: DASHBOARD (DEVICE CONTROL) & DATABASE -->
   <div class="page">
     <div class="header-bar">
-      <div class="title-main">Database &amp; Persistent Storage Schema</div>
-      <div class="meta">ESP32 NVS Flash + Browser LocalStorage</div>
+      <div class="title-main">Device Control &amp; Database Schema</div>
+      <div class="meta">Real Hardware Control + Persistent Storage</div>
+    </div>
+
+    <h2>Dashboard (Device Control &amp; Serial Monitor)</h2>
+    <div class="img-frame">
+      <img src="dashboard-device.png" alt="Smart Medicine Reminder Device Control & Serial Monitor Screenshot" />
+      <div class="img-caption">Figure 3: Device Control — Manual LED 1–4 ON/OFF, Test Alert (Blink + Buzzer), and Live Serial JSON Log</div>
     </div>
 
     <h2>Database</h2>
@@ -256,7 +253,7 @@ RX (ESP32 -> Dashboard): {"type":"time","synchronized":true,"currentTime":"08:00
     <h2>Circuit Connection</h2>
     <div class="img-frame">
       <img src="wiring-diagram.png" alt="ESP32-CAM Hardware Wiring Diagram" />
-      <div class="img-caption">Figure 2: Full Breadboard Wiring — ESP32-CAM-MB 4-Wire Serial Bridge, 4 White LEDs (2200 &Omega;), and GPIO 4 Buzzer</div>
+      <div class="img-caption">Figure 4: Full Breadboard Wiring — ESP32-CAM-MB 4-Wire Serial Bridge, 4 White LEDs (2200 &Omega;), and GPIO 4 Buzzer</div>
     </div>
 
     <table>
@@ -333,7 +330,7 @@ RX (ESP32 -> Dashboard): {"type":"time","synchronized":true,"currentTime":"08:00
         <text x="811" y="148" font-size="11" text-anchor="middle" fill="#334155">Live Alert Banner</text>
         <text x="811" y="174" font-size="11" text-anchor="middle" fill="#334155">Manual LED &amp; Buzzer Test</text>
       </svg>
-      <div class="img-caption">Figure 3: Four-Layer System Interaction &amp; Data Flow Architecture</div>
+      <div class="img-caption">Figure 5: Four-Layer System Interaction &amp; Data Flow Architecture</div>
     </div>
 
     <h2>Result</h2>

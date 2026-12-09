@@ -16,6 +16,11 @@ document.addEventListener("DOMContentLoaded", () => {
     btn.addEventListener("click", () => switchSection(btn.dataset.section));
   });
 
+  const initialHash = window.location.hash.replace("#", "");
+  if (["home", "medicines", "schedules", "device", "history", "settings"].includes(initialHash)) {
+    switchSection(initialHash);
+  }
+
   document.getElementById("mobileMenuBtn").addEventListener("click", () => {
     sidebar.classList.toggle("open");
   });
